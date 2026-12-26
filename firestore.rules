@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function ok() { return request.auth != null && request.auth.token.email_verified == true; }
+    function staff() { return ok() && (request.auth.token.email == 'emir65.esen@gmail.com'
+      || exists(/databases/$(db)/documents/staff/$(request.auth.token.email))); }
+    match /staff/{mail} { allow get: if ok() && request.auth.token.email == mail; }
+    match /duyuru/{id} { allow read: if true; allow create, delete: if staff(); }
+    match /chat/{id} {
+      allow read: if true;
+      allow delete: if staff();
+      allow create: if ok() && request.resource.data.keys().hasOnly(['text','name','uid','at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 300
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20
+        && request.resource.data.at == request.time;
+    }
+  }
+}
