@@ -40,6 +40,18 @@ body.ocean{--b:#04121f;--c:#08203a;--d:#0f3358;--a:#0077b6;--l:#72e0ff}body.fore
 .art .toc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:max-content;max-width:100%;padding:14px 26px;border:1px solid #8885;border-radius:12px;background:#8881}.toc span{cursor:pointer;color:#ff8095}.toc span:hover{text-decoration:underline}
 .art [class*="hatnote"],.art [class*="dablink"]{border-left:3px solid #e11d48;background:#e11d4818;padding:6px 12px;margin:6px 0;font-style:italic}.art blockquote{border:1px solid #8885;border-radius:8px;margin:0;padding:8px 16px;font-style:italic}
 @media(max-width:700px){.art .ib{float:none;width:100%;margin:0 0 16px}}
+
+.msg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:5px 0;overflow:hidden;overflow-wrap:anywhere;animation:msgIn .3s ease-out}
+.msg .body{flex:0 1 auto;min-width:0}
+.msg .tag{font-size:.75em;opacity:.6}
+.msg button{background:none;border:0;color:inherit;cursor:pointer;padding:2px 8px;border-radius:8px;font:inherit}
+.msg button:hover{background:#8884}
+.msg .acts{display:flex;gap:4px;max-width:0;opacity:0;visibility:hidden;overflow:hidden;white-space:nowrap;transition:.25s ease}
+.msg.open .acts{max-width:220px;opacity:1;visibility:visible}
+.msg input{flex:1;min-width:140px}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.msg,.msg .acts{animation:none;transition:none}}
+
 </style></head><body><div class="bg" id="bg"></div>
 <header><img src="data:image/webp;base64,UklGRtAGAABXRUJQVlA4IMQGAACwKQCdASrAAMAAPmEskUckIiQhKLDaIIAMCU3bq0XYU/RfiT4TI3vUfLN1qHRHf7qZUk9nv8D7d+2z5hn6hf5vqx+ZP9a/2W96jpAP7f/nutM9AD9qvTS9kT9uP2t9peLpOj+zOWVEPZIiwZwyJWGe98zU6bLlSY8WH0cv15NxuLrQhtEX9am4wNKd9u8XBEX71/5jX1hFJw4UFrV9nYhzBItgHTzhQt5XEihCPxnLBiga6tsFoNA/6dNrUrMtvZwX5XpMpkQAtXSPdbyIn695EVolzJRTOdCfuMyRHnmDuDtmPYFALheB+pWnO1lvx32UvKZcV2wY0UKjBMyX2IRXhUKQc1BQZswD6LCh2EyWO/IfGUPWZUzvCdsubXIL0Gq5ZazoPbzMPJMBXeVdGw3h5KuPjc/zIL4GP5YO1ElHMZeDHgvncnd0p4zjWJFqBo2QitOqd5AA/vQxH1WRP/6qO4Llzou1v5s6Iiz8iQ5/2iDOLRz2HBxbVpESvVLdG5iHiQdSr5Kc6l4HVQOTiCCYcFNd94IzQ4yXExW17Djhm7owWx+HBxHxuXwxg8DTKfUs9C5Tuai31US/+Rgqa+7BO8JARNhxFu4akItsgTr7sEFoDtlBe1uyCwR3NLzOOJc5UB7gvcu28xR1Sn0uJ+V7WL+ha/oJy7dxSPwmkA+TNPh0L3knwPshrLOzSo/GzwQH1MYL4VJX/1RyZTyeIrwpkFCCgor2ykAoap9AY8MQxATYymvqEkaux5FAoQGkkTACjlkqU3IB/1XuP4VlHfL0IC22J+LO65YBrF/9A3XjecDWXI7QB3KKO7Kg5Jan3mEHDvGAjPcF55LFB73ugA28fPkPvsEGlAhlziyVLxvxy884WrTdubtpz4favL00YUklPTkDR5N1lFRqbZye8SpxJUwqQ4KIXXtOCvK9i3/1XJyWiFe9eQ8KAZF/eB77lUITTuQXUSLvYAROZYI8j2kVFjoGwAqzlk2CQT39H0EWaKJ+KWhoSKodZPdYhJ6wVpzyO/OUcHt5W0zf6wGdEXrqluT/45B05rjtHLUPYbj7iqd9c0iAP/Fj9D3aslVGaslf8yzo9wERtIroacMlbC3kz5BGPiBsICgmN7ZxAWs+dHjouPI+o4gCOuDdCRcUuHtUX2I5Uwqs07YOO6vQxaiimh48MJMdVobZ1IzTkRdATN6kMzWWtt8MmYQ3tFlamKEb8C4ZDqkJn6MMdXlCa7HAAF41fCtOYEQT8T5wJPquUdLpgRzQhWT+2vFd/GC7iJ3FvD9gpjE7Ts//2jRLkxwVGMGbEi4H6JEnnzRP9TuOpyEubVkaYNVbCWpERlfyP4wXsAukmpOGyAVF4UoJ6S22ERzdyluOmbWWziU51FHJ+wT/61iwycjB2u1Gjso7kc+KpIWdm/nz1BpVfM5uXKBHOI7WtVu8joGmV2UF/ojL2oy7Yxz/GMzPp1RUFMlX+IeYFlDZQu/CLBcpEKlSo2n7/n092ilw+fa6IJ4YD9HlVWW9aJOtuT7lzbSKWCZdBVFOc7H/AKjfGVFz/vmbTk6dnJbo4FP/r7rsMT+I54E+iz9ExLZ77FX7emA20aLIrojLlSMBNxCGf/psTdF/sz95/N2mpbu5IuVvwvkbzr6tR0S9T/mVFuajFr7hRTD9GqBNZG428gpvDne2RJPuhFlHiH4wa0WYzyg0z8u1T3iTe4uYvafiBhm2L9D+syTwncZiPAQXTZ9k6+oZ7ssPzynOrZZheP2fwjt4UVPjL5v/N2JvYK1aXZt43MZUZwz8RTXQaiUNQT1yIDt8fm+1tCuQ8gUWVgbwi9YtGX663S2/j7sIaRTVaIL544N9c+agb+WtQzLBc/sUq7obp8aJgvdTPCvg4zZ+hwwLAL6NwAfd6xmoMXsVQ3XrunaEDAAAEgALliPEQapaO8OzJbWBm+Hqcql4B8ZzPUri+NXu5qECdjtdkLSD7vlilCaJtjHPOHAQk4WU7QBepnFteNVykiHRGsY6snjNOtb5oBQXIAAnVzUqxAhFKIvWM1ONdiZvmmSB5rjMQnan1RVaZW10wAEr/4b2KiNNwtU/zKRaWRlYw4CX7qYh+/Vo67fHJjvzuu3SfIv2SGGGUIzJMK9cw/DQZDIIL6KyERtQBMu4DtMeH79+YZCXS02yw9nyXq3ZkMpsEpLtdoO72q1YXK46bJvV4NVHwaugMA8tmWuUHQBmJOeiDbI/A4Dt/aVDTufMRISlF6J+78Y1sejCskHLPbicfD/KhRMWWV3GMz5zrzqqtb/phcTAL/Ls5d5LAeSR99GFgAAA" alt=""><b>Fisch Türkiye</b><button id="gear" aria-label="Ayarlar"><svg viewBox="0 0 100 100" width="26" height="26" fill="none" stroke="#ff0f1f" stroke-width="7" stroke-linejoin="round" style="display:block"><polygon points="40.9,16.2 43.0,5.6 57.0,5.6 59.1,16.2 67.5,19.7 76.5,13.6 86.4,23.5 80.3,32.5 83.8,40.9 94.4,43.0 94.4,57.0 83.8,59.1 80.3,67.5 86.4,76.5 76.5,86.4 67.5,80.3 59.1,83.8 57.0,94.4 43.0,94.4 40.9,83.8 32.5,80.3 23.5,86.4 13.6,76.5 19.7,67.5 16.2,59.1 5.6,57.0 5.6,43.0 16.2,40.9 19.7,32.5 13.6,23.5 23.5,13.6 32.5,19.7"/><circle cx="50" cy="50" r="15"/></svg></button><button id="pfB" hidden aria-label="Profil"><img class="av" id="pfMini" alt=""></button><button id="inB" class="red" data-t="login"></button><button id="outB" data-t="logout" hidden></button>
 <nav><button data-p="home" data-t="home" class="on"></button><button data-p="duy" data-t="duy"></button><button data-p="upd" data-t="upd"></button><button data-p="vid" data-t="vid"></button><button data-p="abuse" data-t="ev"></button><button data-p="guide" data-t="guide"></button><button data-p="tool" data-t="tool"></button><button data-p="wk">Wiki</button></nav></header>
@@ -145,9 +157,95 @@ let wsel='';
 let actx;const beep=()=>{if(!$('snd').checked)return;try{actx=actx||new AudioContext();actx.resume();const t0=actx.currentTime;
 [523.25,659.25,783.99,1046.5].forEach((f,i)=>[[1,.14],[2,.035],[3,.012]].forEach(([h,v])=>{const o=actx.createOscillator(),g=actx.createGain(),s=t0+i*.11;o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+(i==3?1.1:.5));o.connect(g).connect(actx.destination);o.start(s);o.stop(s+1.2)}))}catch{}};
 const del=(d,col,id)=>{if(staff){const b=el('button','🗑');b.onclick=()=>S.deleteDoc(S.doc(db,col,id));d.append(' ',b)}};
+
+const rows = new Map();
+
+const closeMenus = () => document.querySelectorAll('.msg.open').forEach(r => r.classList.remove('open'));
+document.addEventListener('click', e => { if (!e.target.closest('.msg')) closeMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
+function makeRow(id) {
+  const row = el('p'); row.className = 'msg';
+  const body = el('span'); body.className = 'body';
+  const tag = el('span', '(mesaj düzenlendi)'); tag.className = 'tag';
+  const dots = el('button', '⋯'); dots.setAttribute('aria-label', 'Mesaj seçenekleri');
+  const acts = el('span'); acts.className = 'acts';
+  const edit = el('button', 'Düzenle'), remove = el('button', 'Sil');
+  acts.append(edit, remove);
+  row.append(body, tag, dots, acts);
+  const r = { row, body, tag, dots, edit, data: {} };
+
+  dots.onclick = () => {
+    const open = !row.classList.contains('open');
+    closeMenus();
+    row.classList.toggle('open', open);
+    remove.textContent = 'Sil';
+  };
+
+  remove.onclick = async () => {
+    if (remove.textContent === 'Sil') { remove.textContent = 'Emin misin?'; return; }
+    try { await S.deleteDoc(S.doc(db, 'chat', id)); }
+    catch (e) { console.error(e); remove.textContent = 'Silinemedi'; }
+  };
+
+  edit.onclick = () => {
+    closeMenus();
+    const input = el('input'), save = el('button', 'Kaydet'), cancel = el('button', 'Vazgeç');
+    input.maxLength = 300; input.value = r.data.text;
+    const done = () => { input.remove(); save.remove(); cancel.remove(); body.hidden = dots.hidden = false; tag.hidden = !r.data.edited; };
+    cancel.onclick = done;
+    save.onclick = async () => {
+      const text = input.value.trim();
+      if (!text) return;
+      if (text === r.data.text) return done();
+      try { await S.updateDoc(S.doc(db, 'chat', id), { text, edited: true }); done(); }
+      catch (e) { console.error(e); save.textContent = 'Kaydedilemedi'; }
+    };
+    input.onkeydown = e => { if (e.key === 'Enter') save.click(); if (e.key === 'Escape') done(); };
+    body.hidden = tag.hidden = dots.hidden = true;
+    row.append(input, save, cancel);
+    input.focus();
+  };
+  return r;
+}
+
+function leave(row) {
+  const a = row.animate(
+    [{ opacity: 1, height: row.offsetHeight + 'px' }, { opacity: 0, height: 0, padding: 0, transform: 'translateX(30px)' }],
+    { duration: 280, easing: 'ease', fill: 'forwards' });
+  a.onfinish = () => row.remove();
+}
+
+function renderChat(s) {
+  const box = $('msgs'), ids = new Set(s.docs.map(x => x.id));
+  const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  let next = null, added = false;
+  for (const [id, r] of rows) if (!ids.has(id)) { rows.delete(id); leave(r.row); }
+  for (const x of s.docs) {            // en yeniden eskiye
+    let r = rows.get(x.id);
+    const isNew = !r;
+    if (isNew) { r = makeRow(x.id); rows.set(x.id, r); added = true; }
+    const m = r.data = x.data();
+    const name = el('b', m.name + ': ');
+    r.body.replaceChildren(name, m.text);
+    const editing = r.body.hidden;
+    const mine = !!user && m.uid === user.uid;
+    r.tag.hidden = editing || !m.edited;
+    r.dots.hidden = editing || !(mine || staff);
+    r.edit.hidden = !mine;
+    if (isNew) box.insertBefore(r.row, next);
+    next = r.row;
+  }
+  if (added && atBottom) box.scrollTop = box.scrollHeight;
+}
+
 let subs=[];function listen(){subs.forEach(u=>u());let first=true;const q=(c,n)=>S.query(S.collection(db,c),S.orderBy('at','desc'),S.limit(n));
  subs=[S.onSnapshot(q('duyuru',20),s=>$('dList').replaceChildren(...s.docs.map(x=>{const d=el('div',x.data().text);d.className='card';del(d,'duyuru',x.id);return d}))),
- S.onSnapshot(q('chat',60),s=>{$('msgs').replaceChildren(...s.docs.slice().reverse().map(x=>{const m=x.data(),d=el('p');d.append(el('b',m.name+': '),m.text);del(d,'chat',x.id);return d}));$('msgs').scrollTop=1e9;if(!first&&s.docChanges().some(c=>c.type=='added'&&c.doc.data().uid!=user?.uid))beep();first=false})]}
+ S.onSnapshot(q('chat',60), s => {
+  renderChat(s);
+  if (!first && s.docChanges().some(c => c.type=='added' && c.doc.data().uid != user?.uid)) beep();
+  first = false;
+})]}
 let onUser,ready,pic='';const DEF=document.querySelector('header img').src;
 const paint=()=>{$('pfImg').src=$('pfMini').src=pic||DEF};
 async function loadPf(){let d={};try{d=(await S.getDoc(S.doc(db,'users',user.uid))).data()||{}}catch(e){console.error(e)}pic=d.photo||user.photoURL||'';$('pfName').value=d.name||user.displayName||'';$('pfNick').value=d.nick||'';$('pfLv').value=d.level||'';$('pfAbout').value=d.about||'';if(d.nick){$('nick').value=d.nick;put('nick',d.nick)}if(d.level){$('lv').value=d.level;put('lv',d.level);tools()}paint()}
